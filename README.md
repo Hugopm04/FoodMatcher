@@ -9,6 +9,9 @@ Tener en cuenta todos estos factores para llegar a una decisión común no es ta
 ## Condiciones de Éxito
 El problema se da por resuelto si se encuentra una receta que satisfaga todas las restricciones del grupo. De no existir dicha receta, la solución al problema será aquella que satisfaga la mayor cantidad de restricciones fuertes por orden, y en caso de empate, la mayor cantidad de restricciones débiles por orden.
 
+## Configuración del Repositorio
+Puede ser encontrada en: [configuración](docs/configuracion.md)
+
 ## Automatización de Tareas
 
 Para iniciar el taskfile: make check
