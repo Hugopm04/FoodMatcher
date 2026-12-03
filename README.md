@@ -1,7 +1,5 @@
 # Servicio Móvil FoodMatcher
 
-_Para el objetivo 1 referirse a [Planificación](#planificación)_
-
 ## Descripción del problema
 
 Tomar la decisión de qué cocinar para luego comerlo si debe haber un consenso mutuo entre un grupo de personas familiares entre sí que se encuentran presencialmente juntos presenta dificultades debido a lo compleja que puede volverse dicha decisión.
@@ -10,14 +8,6 @@ Tener en cuenta todos estos factores para llegar a una decisión común no es ta
 
 ## Condiciones de Éxito
 El problema se da por resuelto si se encuentra una receta que satisfaga todas las restricciones del grupo. De no existir dicha receta, la solución al problema será aquella que satisfaga la mayor cantidad de restricciones fuertes por orden, y en caso de empate, la mayor cantidad de restricciones débiles por orden.
-
-## Planificación
-Perfiles de potenciales usuarios: [docs/personas.md](docs/personas.md)
-User Journey: [docs/journey.md](docs/journey.md)
-Historias de Usuario: [docs/historias_usuario.md](docs/historias_usuario.md)
-Las Issues de las HU: https://github.com/Hugopm04/FoodMatcher/issues?q=label%3Auser-stories
-Los milestones: https://github.com/Hugopm04/FoodMatcher/milestones
-Glosario de términos: [docs/glosario.md](docs/glosario.md)
 
 ## Automatización de Tareas
 
