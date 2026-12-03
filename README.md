@@ -11,5 +11,4 @@ El problema se da por resuelto si se encuentra una receta que satisfaga todas la
 
 ## Automatización de Tareas
 
-El razonamiento seguido para elegir el gestor de dependencias y el fichero de tareas puede encontrarse en [razonamiento.md](docs/razonamiento.md)
 Para iniciar el taskfile: make check
