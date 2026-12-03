@@ -23,15 +23,3 @@ Glosario de términos: [docs/glosario.md](docs/glosario.md)
 
 El razonamiento seguido para elegir el gestor de dependencias y el fichero de tareas puede encontrarse en [razonamiento.md](docs/razonamiento.md)
 Para iniciar el taskfile: make check
-
-
-
-## Configuración del Repositorio
-Puede ser encontrada en: [configuración](docs/configuracion.md)
-
-## Tarjetas del Juego de Rol
-
-### Tarjeta 0.2
-
-Tarjeta de cliente actualizada. Entrevista real a una persona con el problema, incluyendo preguntas y respuestas.
-[Tarjeta de validación del juego de rol 0.2](img/Juego%20de%20Rol%200.2.jpg)
