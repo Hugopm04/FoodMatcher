@@ -14,3 +14,6 @@ Para el desempate se ha creado un test trivial en cada herramienta que comprueba
 # Biblioteca de Aserciones
 Las bibliotecas comparadas han sido: testify, gomega, gotest.tools, test e is. Por puntuación de OpenSSF gana testify con un 5.6, sin empates.
 Go-cmp se ha excluido de la comparación porque es una herramienta de comparación, que aunque pone fácil crear aserciones tras las comparaciones, no lo hace por sí sola.
+
+# Herramienta CLI para Ejecutar los Tests
+Las herramientas comparadas han sido: go test, gotestsum, gotest y richgo. Go test ganadora indiscutible con puntuación de 6.2.
