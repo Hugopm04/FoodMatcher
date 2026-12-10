@@ -12,3 +12,5 @@ Como criterio de desempate usaré la velocidad de compilación, carga y ejecuci�
 Para el desempate se ha creado un test trivial en cada herramienta que comprueba que 2 más 2 es igual a 4. Se han ejecutado sin la biblioteca estándar (para testing) y godog sin compilar 10 veces y se ha sacado la media de cada uno. Se ha hecho lo mismo pero con ambos ya compilados. En ambos casos la diferencia es clara, e incluso notable a la hora de trabajar. Testing con compilación son 4,97 s, godog 6,85 s. Lo que importa, que es el día a día, sin compilación testing son 216 ms y godog 343 ms. Con lo que testing queda como ganador indiscutible dados mis criterios.
 
 # Biblioteca de Aserciones
+Las bibliotecas comparadas han sido: testify, gomega, gotest.tools, test e is. Por puntuación de OpenSSF gana testify con un 5.6, sin empates.
+Go-cmp se ha excluido de la comparación porque es una herramienta de comparación, que aunque pone fácil crear aserciones tras las comparaciones, no lo hace por sí sola.
