@@ -6,7 +6,8 @@ Se establece como criterio principal la puntuación global de cada repositorio d
 Como segundo criterio usaré la velocidad de compilación, carga y ejecución de los tests, ya que es relevante para la agilidad de desarrollo del proyecto.
 
 # Biblioteca de Aserciones
-Las bibliotecas comparadas han sido: testify, gomega, gotest.tools, test e is. Por puntuación de OpenSSF gana testify con un 5.6, sin empates.
+Las bibliotecas comparadas han sido: testify, gomega, gotest.tools, test e is. Por puntuación de OpenSSF gana testify con un 5.6 seguida de gomega con un 4.5. Aunque la diferencia es notable, se ejecutan tests de velocidad para compararlas 
+Para el desempate se ha creado un test trivial en cada herramienta que comprueba que 2 más 2 es igual a 4. Se han ejecutado sin la biblioteca estándar (para testing) y godog sin compilar 10 veces y se ha sacado la media de cada uno. Se ha hecho lo mismo pero con ambos ya compilados. Testify puntúa 8.65s con compilación y 357ms sin compilación, mientras que gomega tarda un poco más con 9.49s y 386ms respectivamente. Combinando eso con la puntuación de OpenSSF, testing es el ganador indiscutible.
 Go-cmp se ha excluido de la comparación porque es una herramienta de comparación, que aunque pone fácil crear aserciones tras las comparaciones, no lo hace por sí sola.
 
 # Framework de Tests
