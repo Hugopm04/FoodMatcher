@@ -13,7 +13,7 @@ Go-cmp se ha excluido de la comparación porque es una herramienta de comparaci�
 # Framework de Tests
 Se han comparado testing (librería estándar de Go), Godog, Ginkgo, Gocheck y GoConvey a través de la API pública de OpenSSF Scorecard.
 Con este criterio los dos candidatos más prometedores son testing y Godog, ambos empatados con un 6.2. Las demás herramientas han sido descartadas por puntuar menos.
-Al comparar tiempos la diferencia es clara, e incluso notable a la hora de trabajar. Testing con compilación son 4,97 s, godog 6,85 s. Lo que importa, que es el día a día, sin compilación testing son 216 ms y godog 343 ms. Con lo que testing queda como ganador indiscutible dados mis criterios.
+Al comparar tiempos la diferencia es clara testing con compilación son 4,97 s, godog 6,85 s. Lo que importa, que es el día a día, sin compilación testing son 216 ms y godog 343 ms. Con lo que testing queda como ganador indiscutible dados mis criterios.
 
 # Herramienta CLI para Ejecutar los Tests
 Las herramientas comparadas han sido: go test, gotestsum, gotest y richgo. Go test ganadora indiscutible con puntuación de 6.2.
