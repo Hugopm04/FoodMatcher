@@ -17,3 +17,5 @@ Al comparar tiempos la diferencia es clara testing con compilación son 4,97 s, 
 
 # Herramienta CLI para Ejecutar los Tests
 Las herramientas comparadas han sido: go test y Maelstrom. Go test tiene una puntuación de 6.2 y Maelstrom de 2.8. En términos de velocidad no hay diferencia cuando hay que compilar (Malestrom 5.52s vs go test 5.28s) pero sí la hay cuando ya está todo compilado (que es el día a día) con Malestrom 168ms vs go test 236ms con una diferencia de casi 80ms por ejecución. Con una puntuación de menos de la mitad que go test se podría esperar que maelstrom fuera al menos el doble de rápido para compensar con la velocidad el primer criterio y seguir siendo considerada. Como no es así, pues tarda un 29% menos que go test, pesa más la puntuación y se decide go test como herramienta CLI.
+
+Se han excluido de la comparación Please, Bazel, Pants y Buck2 porque son herramientas de gestión de tareas, y ya tenemos make. También se han excluido gotestsum, gotest, richgo, tparse y testx pues son interfaces que usan go test por debajo.
