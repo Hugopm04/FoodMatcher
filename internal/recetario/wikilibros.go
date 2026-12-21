@@ -15,7 +15,7 @@ func LeerRecetas(origen io.Reader) (map[string]Receta, error) {
 	recetas := make(map[string]Receta)
 	decodificador := xml.NewDecoder(origen)
 	for {
-		nombre, valida, err := leerPagina(decodificador, "title")
+		nombre, valida, err := leerPagina(decodificador)
 		if err == io.EOF {
 			return recetas, nil
 		}
