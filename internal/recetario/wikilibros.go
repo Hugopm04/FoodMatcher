@@ -12,18 +12,30 @@ func LeerRecetas(origen io.Reader) (map[string]Receta, error) {
 	recetas := make(map[string]Receta)
 	decodificador := xml.NewDecoder(origen)
 	for {
-		titulo, err := siguienteContenido(decodificador, "title")
+		nombre, valida, err := leerPagina(decodificador, "title")
 		if err == io.EOF {
 			return recetas, nil
 		}
 		if err != nil {
 			return nil, err
 		}
-		_, esReceta := strings.CutPrefix(titulo, prefijoReceta)
-		if !esReceta {
-			continue
+		if valida {
+			recetas[nombre] = Receta{}
 		}
 	}
+}
+
+func leerPagina(decodificador *xml.Decoder) (string, bool, error) {
+	titulo, err := siguienteContenido(decodificador, "title")
+	if err != nil {
+		return "", false, err
+	}
+	nombre, esReceta := strings.CutPrefix(titulo, prefijoReceta)
+	if !esReceta {
+		return "", false, nil
+	}
+
+	return nombre, true, nil
 }
 
 func siguienteContenido(decodificador *xml.Decoder, etiqueta string) (string, error) {
