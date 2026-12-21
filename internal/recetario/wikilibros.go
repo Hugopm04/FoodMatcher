@@ -44,6 +44,12 @@ func leerPagina(decodificador *xml.Decoder) (string, bool, error) {
 	return nombre, true, nil
 }
 
+func leerIngredientes(texto String) map[string]struct{} {
+	ingredientes := make(map[string]struct{})
+	patrones := patronIngrediente.FindAllStringSubmatch(texto, -1)
+	//...
+}
+
 func siguienteContenido(decodificador *xml.Decoder, etiqueta string) (string, error) {
 	for {
 		token, err := decodificador.Token()
