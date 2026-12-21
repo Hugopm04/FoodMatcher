@@ -34,7 +34,10 @@ func leerPagina(decodificador *xml.Decoder) (string, bool, error) {
 	if !esReceta {
 		return "", false, nil
 	}
-
+	texto, err := siguienteContenido(decodificador, "text")
+	if err != nil {
+		return "", false, err
+	}
 	return nombre, true, nil
 }
 
