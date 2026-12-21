@@ -3,10 +3,13 @@ package recetario
 import (
 	"encoding/xml"
 	"io"
+	"regexp"
 	"strings"
 )
 
 const prefijoReceta = "Artes culinarias/Recetas/"
+
+var patronIngrediente = regexp.MustCompile("\\{\\{ing\\|([^|}]+)")
 
 func LeerRecetas(origen io.Reader) (map[string]Receta, error) {
 	recetas := make(map[string]Receta)
