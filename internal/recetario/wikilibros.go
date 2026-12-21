@@ -9,7 +9,7 @@ import (
 
 const prefijoReceta = "Artes culinarias/Recetas/"
 
-var patronIngrediente = regexp.MustCompile("\\{\\{ing\\|([^|}]+)")
+var patronIngrediente = regexp.MustCompile("\\{\\{ing\\|\\s*([^|}]+)")
 
 func LeerRecetas(origen io.Reader) (map[string]Receta, error) {
 	recetas := make(map[string]Receta)
