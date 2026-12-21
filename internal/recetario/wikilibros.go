@@ -47,7 +47,14 @@ func leerPagina(decodificador *xml.Decoder) (string, bool, error) {
 func leerIngredientes(texto String) map[string]struct{} {
 	ingredientes := make(map[string]struct{})
 	patrones := patronIngrediente.FindAllStringSubmatch(texto, -1)
-	//...
+	for _, patron := range patrones {
+		ingrediente := strings.TrimSpace(patron[1])
+		if ingrediente == "" {
+			continue
+		}
+		ingrediente = strings.ToLower(ingrediente)
+		ingredientes[ingrediente] = struct{}{}
+	}
 }
 
 func siguienteContenido(decodificador *xml.Decoder, etiqueta string) (string, error) {
