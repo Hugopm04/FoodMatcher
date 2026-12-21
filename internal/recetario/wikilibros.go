@@ -3,7 +3,10 @@ package recetario
 import (
 	"encoding/xml"
 	"io"
+	"strings"
 )
+
+const prefijoReceta = "Artes culinarias/Recetas/"
 
 func LeerRecetas(origen io.Reader) (map[string]Receta, error) {
 	recetas := make(map[string]Receta)
@@ -15,6 +18,10 @@ func LeerRecetas(origen io.Reader) (map[string]Receta, error) {
 		}
 		if err != nil {
 			return nil, err
+		}
+		_, esReceta := strings.CutPrefix(titulo, prefijoReceta)
+		if !esReceta {
+			continue
 		}
 	}
 }
