@@ -22,8 +22,8 @@ func LeerRecetas(origen io.Reader) (map[string]Receta, error) {
 		if err != nil {
 			return nil, err
 		}
-		if valida {
-			recetas[nombre] = Receta{}
+		if !valida {
+			continue
 		}
 	}
 }
@@ -41,6 +41,10 @@ func leerPagina(decodificador *xml.Decoder) (string, bool, error) {
 	if err != nil {
 		return "", false, err
 	}
+	ingredientes := leerIngredientes(texto)
+	if len(ingredientes) == 0 {
+		return "", false, nil
+	}
 	return nombre, true, nil
 }
 
@@ -55,6 +59,7 @@ func leerIngredientes(texto string) map[string]struct{} {
 		ingrediente = strings.ToLower(ingrediente)
 		ingredientes[ingrediente] = struct{}{}
 	}
+	return ingredientes
 }
 
 func siguienteContenido(decodificador *xml.Decoder, etiqueta string) (string, error) {
