@@ -2,14 +2,14 @@ package recetario
 
 import "errors"
 
+var (
+	ErrRecetaSinIngredientes = errors.New("la receta no tiene ingredientes")
+)
+
 type Receta struct {
 	ingredientes map[string]struct{}
 	minutos      int
 }
-
-var (
-	ErrRecetaSinIngredientes = errors.New("la receta no tiene ingredientes")
-)
 
 func NuevaReceta(ingredientes map[string]struct{}, minutos int) (Receta, error) {
 	if len(ingredientes) == 0 {
