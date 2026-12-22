@@ -4,6 +4,7 @@ import "errors"
 
 var (
 	ErrRecetaSinIngredientes = errors.New("la receta no tiene ingredientes")
+	ErrDuracionNoPositiva    = errors.New("la duración debe ser mayor que cero")
 )
 
 type Receta struct {
@@ -12,6 +13,10 @@ type Receta struct {
 }
 
 func NuevaReceta(ingredientes map[string]struct{}, minutos int) (Receta, error) {
+	if minutos <= 0 {
+		return Receta{}, ErrDuracionNoPositiva
+	}
+
 	if len(ingredientes) == 0 {
 		return Receta{}, ErrRecetaSinIngredientes
 	}
