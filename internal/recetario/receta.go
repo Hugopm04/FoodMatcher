@@ -1,11 +1,21 @@
 package recetario
 
+import "errors"
+
 type Receta struct {
 	ingredientes map[string]struct{}
 	minutos      int
 }
 
+var (
+	ErrRecetaSinIngredientes = errors.New("la receta no tiene ingredientes")
+)
+
 func NuevaReceta(ingredientes map[string]struct{}, minutos int) (Receta, error) {
+	if len(ingredientes) == 0 {
+		return Receta{}, ErrRecetaSinIngredientes
+	}
+
 	copia_ing := make(map[string]struct{}, len(ingredientes))
 	for ing := range ingredientes {
 		copia_ing[ing] = struct{}{}
