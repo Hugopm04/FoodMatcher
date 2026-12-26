@@ -57,9 +57,13 @@ func leerPagina(decodificador *xml.Decoder) (string, bool, error) {
 func leerMinutos(texto string) int {
 	patrones := patronCampoTiempo.FindAllStringSubmatch(texto, -1)
 	for _, patron := range patrones {
-		// leerDuración
+		minutos := leerDuracion(patron[1])
+		if minutos > 0 {
+			return minutos
+		}
 
 	}
+	return 0
 }
 
 func leerDuracion(valor string) int {
