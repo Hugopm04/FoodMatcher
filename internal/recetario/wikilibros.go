@@ -48,9 +48,6 @@ func leerPagina(decodificador *xml.Decoder) (string, bool, error) {
 		return "", false, err
 	}
 	ingredientes := leerIngredientes(texto)
-	if len(ingredientes) == 0 {
-		return "", false, nil
-	}
 	return nombre, true, nil
 }
 
