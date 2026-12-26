@@ -34,26 +34,26 @@ func LeerRecetas(origen io.Reader) (map[string]Receta, error) {
 	}
 }
 
-func leerPagina(decodificador *xml.Decoder) (string, bool, error) {
+func leerPagina(decodificador *xml.Decoder) (string, Receta, bool, error) {
 	titulo, err := siguienteContenido(decodificador, "title")
 	if err != nil {
-		return "", false, err
+		return "", Receta{}, false, err
 	}
 	nombre, esReceta := strings.CutPrefix(titulo, prefijoReceta)
 	if !esReceta {
-		return "", false, nil
+		return "", Receta{}, false, nil
 	}
 	texto, err := siguienteContenido(decodificador, "text")
 	if err != nil {
-		return "", false, err
+		return "", Receta{}, false, err
 	}
 	ingredientes := leerIngredientes(texto)
 	minutos := leerMinutos(texto)
 	receta, err := NewReceta(ingredientes, minutos)
 	if err != nil {
-		return "", false, nil
+		return "", Receta{}, false, nil
 	}
-	return nombre, true, nil
+	return nombre, receta, true, nil
 }
 
 func leerMinutos(texto string) int {
