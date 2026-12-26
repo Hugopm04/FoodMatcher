@@ -53,6 +53,14 @@ func leerPagina(decodificador *xml.Decoder) (string, bool, error) {
 	return nombre, true, nil
 }
 
+func leerMinutos(texto string) int {
+	patrones := patronCampoTiempo.FindAllStringSubmatch(texto, -1)
+	for _, patron := range patrones {
+		// leerDuración
+
+	}
+}
+
 func leerIngredientes(texto string) map[string]struct{} {
 	ingredientes := make(map[string]struct{})
 	patrones := patronIngrediente.FindAllStringSubmatch(texto, -1)
