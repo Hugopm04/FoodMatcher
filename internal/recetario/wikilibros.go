@@ -11,10 +11,10 @@ import (
 const prefijoReceta = "Artes culinarias/Recetas/"
 
 var (
-	patronIngrediente = regexp.MustCompile("\\{\\{ing\\|\\s*([^|\\}\\s][^|}]*)")
+	patronIngrediente = regexp.MustCompile(`\{\{ing\|\s*([^|\}\s][^|}]*)`)
 
-	patronCampoTiempo = regexp.MustCompile("tiempo\\s*=([^|\\n]*)")
-	patronDuracion    = regexp.MustCompile("^\\s*(\\d+)\\s*(h\\w*|min\\w*|\\(min\\))?\\.?\\s*$")
+	patronCampoTiempo = regexp.MustCompile(`tiempo\s*=([^|\n]*)`)
+	patronDuracion    = regexp.MustCompile(`^\s*(\d+)\s*(h\w*|min\w*|\(min\))?\.?\s*$`)
 )
 
 func LeerRecetas(origen io.Reader) (map[string]Receta, error) {
