@@ -13,7 +13,7 @@ var (
 	patronIngrediente = regexp.MustCompile("\\{\\{ing\\|\\s*([^|\\}\\s][^|}]*)")
 
 	patronCampoTiempo = regexp.MustCompile("tiempo\\s*=([^|\\n]*)")
-	patronDuracion    = regexp.MustCompile("^\\s*(\\d+)\\s*(h\\w*|min\\w*|\(min\))?\.?\s*$")
+	patronDuracion    = regexp.MustCompile("^\\s*(\\d+)\\s*(h\\w*|min\\w*|\\(min\\))?\\.?\\s*$")
 )
 
 func LeerRecetas(origen io.Reader) (map[string]Receta, error) {
