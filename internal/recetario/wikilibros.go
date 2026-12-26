@@ -71,6 +71,10 @@ func leerDuracion(valor string) int {
 	if err != nil {
 		return 0
 	}
+	unidad := strings.ToLower(patron[2])
+	if strings.HasPrefix(unidad, "h") {
+		minutos *= 60
+	}
 	return minutos
 }
 
