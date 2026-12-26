@@ -68,6 +68,9 @@ func leerDuracion(valor string) int {
 		return 0
 	}
 	minutos, err := strconv.Atoi(patron[1])
+	if err != nil {
+		return 0
+	}
 	return minutos
 }
 
