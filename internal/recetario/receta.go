@@ -21,10 +21,10 @@ func NewReceta(ingredientes map[string]struct{}, minutos int) (Receta, error) {
 		return Receta{}, ErrRecetaSinIngredientes
 	}
 
-	copia_ing := make(map[string]struct{}, len(ingredientes))
+	copiaIng := make(map[string]struct{}, len(ingredientes))
 	for ing := range ingredientes {
-		copia_ing[ing] = struct{}{}
+		copiaIng[ing] = struct{}{}
 	}
-	return Receta{ingredientes: copia_ing, minutos: minutos}, nil
+	return Receta{ingredientes: copiaIng, minutos: minutos}, nil
 
 }
