@@ -26,5 +26,4 @@ func NewReceta(ingredientes map[string]struct{}, minutos int) (Receta, error) {
 		copiaIng[ing] = struct{}{}
 	}
 	return Receta{ingredientes: copiaIng, minutos: minutos}, nil
-
 }

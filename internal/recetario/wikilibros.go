@@ -64,7 +64,6 @@ func leerMinutos(texto string) int {
 		if minutos > 0 {
 			return minutos
 		}
-
 	}
 	return 0
 }
