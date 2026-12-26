@@ -4,6 +4,7 @@ import (
 	"encoding/xml"
 	"io"
 	"regexp"
+	"strconv"
 	"strings"
 )
 
@@ -59,6 +60,15 @@ func leerMinutos(texto string) int {
 		// leerDuración
 
 	}
+}
+
+func leerDuracion(valor string) int {
+	patron := patronDuracion.FindStringSubmatch(valor)
+	if patron == nil {
+		return 0
+	}
+	minutos, err := strconv.Atoi(patron[1])
+	return minutos
 }
 
 func leerIngredientes(texto string) map[string]struct{} {
