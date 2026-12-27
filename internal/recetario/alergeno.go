@@ -17,4 +17,9 @@ const (
 	AlergenoDioxidoDeAzufreYSulfitos
 	AlergenoAltramuces
 	AlergenoMoluscos
+	finAlergenos
 )
+
+func (alergeno Alergeno) esValido() bool {
+	return alergeno > 0 && alergeno < finAlergenos
+}
