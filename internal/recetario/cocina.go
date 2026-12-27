@@ -9,3 +9,17 @@ type Cocina struct {
 	alergenoPorAlimento   map[string]map[Alergeno]struct{}
 	inventarioPorUsuario  map[string]map[string]struct{}
 }
+
+func NewCocina() (*Cocina, error) {
+	cocina := &Cocina{
+		alimentosRegistrados:  make(map[string]struct{}),
+		recetasRegistradas:    make(map[string]struct{}),
+		usuariosRegistrados:   make(map[string]struct{}),
+		restriccionPorUsuario: make(map[string]RestriccionUsuario),
+		recetasPorNombre:      make(map[string]Receta),
+		alergenoPorAlimento:   make(map[string]map[Alergeno]struct{}),
+		inventarioPorUsuario:  make(map[string]map[string]struct{}),
+	}
+
+	return cocina, nil
+}
