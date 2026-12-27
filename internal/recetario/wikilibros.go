@@ -50,7 +50,7 @@ func leerPagina(decodificador *xml.Decoder) (string, Receta, bool, error) {
 	}
 	ingredientes := leerIngredientes(texto)
 	minutos := leerMinutos(texto)
-	receta, err := NewReceta(ingredientes, minutos)
+	receta, err := newReceta(ingredientes, minutos)
 	if err != nil {
 		return "", Receta{}, false, nil
 	}

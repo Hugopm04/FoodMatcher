@@ -12,7 +12,7 @@ type Receta struct {
 	minutos      int
 }
 
-func NewReceta(ingredientes map[string]struct{}, minutos int) (Receta, error) {
+func newReceta(ingredientes map[string]struct{}, minutos int) (Receta, error) {
 	if minutos <= 0 {
 		return Receta{}, ErrDuracionNoPositiva
 	}
