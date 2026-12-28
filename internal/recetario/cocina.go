@@ -1,5 +1,7 @@
 package recetario
 
+import "os"
+
 type Cocina struct {
 	alimentosRegistrados  map[string]struct{}
 	recetasRegistradas    map[string]struct{}
@@ -22,6 +24,25 @@ func NewCocina() (*Cocina, error) {
 	}
 
 	return cocina, nil
+}
+
+func (cocina *Cocina) cargarRecetas(ruta string) error {
+	archivo, err := os.Open(ruta)
+	if err != nil {
+		return err
+	}
+	defer archivo.Close()
+
+	recetas, err := LeerRecetas(archivo)
+	if err != nil {
+		return err
+	}
+
+	for nombre, receta := range recetas {
+		cocina.registrarReceta(nombre, receta)
+	}
+
+	return nil
 }
 
 func (cocina *Cocina) registrarReceta(nombre string, receta Receta) {
