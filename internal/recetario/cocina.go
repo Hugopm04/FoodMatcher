@@ -12,7 +12,7 @@ type Cocina struct {
 	inventarioPorUsuario  map[string]map[string]struct{}
 }
 
-func NewCocina() (*Cocina, error) {
+func NewCocina(rutaWikilibros string) (*Cocina, error) {
 	cocina := &Cocina{
 		alimentosRegistrados:  make(map[string]struct{}),
 		recetasRegistradas:    make(map[string]struct{}),
@@ -22,7 +22,10 @@ func NewCocina() (*Cocina, error) {
 		alergenoPorAlimento:   make(map[string]map[Alergeno]struct{}),
 		inventarioPorUsuario:  make(map[string]map[string]struct{}),
 	}
-
+	err := cocina.cargarRecetas(rutaWikilibros)
+	if err != nil {
+		return nil, err
+	}
 	return cocina, nil
 }
 
