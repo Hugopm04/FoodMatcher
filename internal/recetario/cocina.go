@@ -23,3 +23,11 @@ func NewCocina() (*Cocina, error) {
 
 	return cocina, nil
 }
+
+func (cocina *Cocina) registrarReceta(nombre string, receta Receta) {
+	cocina.recetasRegistradas[nombre] = struct{}{}
+	cocina.recetasPorNombre[nombre] = receta
+	for ingrediente := range receta.ingredientes {
+		cocina.alimentosRegistrados[ingrediente] = struct{}{}
+	}
+}
