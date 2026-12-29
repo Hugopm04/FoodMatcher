@@ -3,24 +3,16 @@ package recetario
 import "os"
 
 type Cocina struct {
-	alimentosRegistrados  map[string]struct{}
-	recetasRegistradas    map[string]struct{}
-	usuariosRegistrados   map[string]struct{}
-	restriccionPorUsuario map[string]RestriccionUsuario
-	recetasPorNombre      map[string]Receta
-	alergenoPorAlimento   map[string]map[Alergeno]struct{}
-	inventarioPorUsuario  map[string]map[string]struct{}
+	alimentosRegistrados map[string]struct{}
+	recetasRegistradas   map[string]struct{}
+	recetasPorNombre     map[string]Receta
 }
 
 func NewCocina(rutaWikilibros string) (*Cocina, error) {
 	cocina := &Cocina{
-		alimentosRegistrados:  make(map[string]struct{}),
-		recetasRegistradas:    make(map[string]struct{}),
-		usuariosRegistrados:   make(map[string]struct{}),
-		restriccionPorUsuario: make(map[string]RestriccionUsuario),
-		recetasPorNombre:      make(map[string]Receta),
-		alergenoPorAlimento:   make(map[string]map[Alergeno]struct{}),
-		inventarioPorUsuario:  make(map[string]map[string]struct{}),
+		alimentosRegistrados: make(map[string]struct{}),
+		recetasRegistradas:   make(map[string]struct{}),
+		recetasPorNombre:     make(map[string]Receta),
 	}
 	err := cocina.cargarRecetas(rutaWikilibros)
 	if err != nil {
