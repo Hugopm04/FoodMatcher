@@ -17,6 +17,16 @@ func (cocina *Cocina) SugerirRecetas(inventario map[string]struct{}, maxMinutos 
 	}
 }
 
+func contieneTodos(inventario map[string]struct{}, ingredientes map[string]struct{}) bool {
+	for ingrediente := ingredientes {
+		_, disponible := inventario[ingrediente]
+		if !disponible {
+			return false
+		}
+	}
+	return true
+}
+
 func NewCocina(rutaWikilibros string) (*Cocina, error) {
 	cocina := &Cocina{
 		alimentosRegistrados: make(map[string]struct{}),
