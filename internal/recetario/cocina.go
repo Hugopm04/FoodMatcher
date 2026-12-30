@@ -17,7 +17,10 @@ func (cocina *Cocina) SugerirRecetas(inventario map[string]struct{}, maxMinutos 
 		if !contieneTodos(inventario, receta.ingredientes){
 			continue
 		}
+		sugeridas = append(sugeridas, nombre)
 	}
+
+	return sugeridas, nil
 }
 
 func contieneTodos(inventario map[string]struct{}, ingredientes map[string]struct{}) bool {
