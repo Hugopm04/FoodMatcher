@@ -9,7 +9,12 @@ type Cocina struct {
 }
 
 func (cocina *Cocina) SugerirRecetas(inventario map[string]struct{}, maxMinutos int) ([]string, error) {
-
+	sugeridas := []string{}
+	for nombre, receta := range cocina.recetasPorNombre {
+		if recetas.minutos > maxMinutos {
+			continue
+		}
+	}
 }
 
 func NewCocina(rutaWikilibros string) (*Cocina, error) {
