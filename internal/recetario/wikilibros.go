@@ -17,7 +17,7 @@ var (
 	patronDuracion    = regexp.MustCompile(`^\s*(\d+)\s*(h\w*|min\w*|\(min\))?\.?\s*$`)
 )
 
-func LeerRecetas(origen io.Reader) (map[string]Receta, error) {
+func leerRecetas(origen io.Reader) (map[string]Receta, error) {
 	recetas := make(map[string]Receta)
 	decodificador := xml.NewDecoder(origen)
 	for {
