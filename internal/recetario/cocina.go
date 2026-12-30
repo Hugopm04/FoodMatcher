@@ -14,6 +14,9 @@ func (cocina *Cocina) SugerirRecetas(inventario map[string]struct{}, maxMinutos 
 		if recetas.minutos > maxMinutos {
 			continue
 		}
+		if !contieneTodos(inventario, receta.ingredientes){
+			continue
+		}
 	}
 }
 
