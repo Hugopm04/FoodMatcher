@@ -8,7 +8,7 @@ type Cocina struct {
 	recetasPorNombre     map[string]Receta
 }
 
-func (cocina *Cocina) SugerirRecetas(inventario map[string]struct{}, maxMinutos int) ([]string, error) {
+func (cocina *Cocina) SugerirRecetas(inventario map[string]struct{}, maxMinutos int) []string {
 	sugeridas := []string{}
 	for nombre, receta := range cocina.recetasPorNombre {
 		if recetas.minutos > maxMinutos {
@@ -20,7 +20,7 @@ func (cocina *Cocina) SugerirRecetas(inventario map[string]struct{}, maxMinutos 
 		sugeridas = append(sugeridas, nombre)
 	}
 
-	return sugeridas, nil
+	return sugeridas
 }
 
 func contieneTodos(inventario map[string]struct{}, ingredientes map[string]struct{}) bool {
