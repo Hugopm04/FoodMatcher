@@ -53,7 +53,7 @@ func (cocina *Cocina) cargarRecetas(ruta string) error {
 	}
 	defer archivo.Close()
 
-	recetas, err := LeerRecetas(archivo)
+	recetas, err := leerRecetas(archivo)
 	if err != nil {
 		return err
 	}
