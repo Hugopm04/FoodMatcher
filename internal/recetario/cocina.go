@@ -8,6 +8,10 @@ type Cocina struct {
 	recetasPorNombre     map[string]Receta
 }
 
+func (cocina *Cocina) SugerirRecetas(inventario map[string]struct{}, maxMinutos int) ([]string, error) {
+
+}
+
 func NewCocina(rutaWikilibros string) (*Cocina, error) {
 	cocina := &Cocina{
 		alimentosRegistrados: make(map[string]struct{}),
