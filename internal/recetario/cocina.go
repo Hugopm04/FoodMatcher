@@ -1,6 +1,49 @@
 package recetario
 
+import "os"
+
 type Cocina struct {
-	recetas_registradas map[string]struct{}
-	recetas_por_nombre  map[string]Receta
+	alimentosRegistrados map[string]struct{}
+	recetasRegistradas   map[string]struct{}
+	recetasPorNombre     map[string]Receta
+}
+
+func NewCocina(rutaWikilibros string) (*Cocina, error) {
+	cocina := &Cocina{
+		alimentosRegistrados: make(map[string]struct{}),
+		recetasRegistradas:   make(map[string]struct{}),
+		recetasPorNombre:     make(map[string]Receta),
+	}
+	err := cocina.cargarRecetas(rutaWikilibros)
+	if err != nil {
+		return nil, err
+	}
+	return cocina, nil
+}
+
+func (cocina *Cocina) cargarRecetas(ruta string) error {
+	archivo, err := os.Open(ruta)
+	if err != nil {
+		return err
+	}
+	defer archivo.Close()
+
+	recetas, err := LeerRecetas(archivo)
+	if err != nil {
+		return err
+	}
+
+	for nombre, receta := range recetas {
+		cocina.registrarReceta(nombre, receta)
+	}
+
+	return nil
+}
+
+func (cocina *Cocina) registrarReceta(nombre string, receta Receta) {
+	cocina.recetasRegistradas[nombre] = struct{}{}
+	cocina.recetasPorNombre[nombre] = receta
+	for ingrediente := range receta.ingredientes {
+		cocina.alimentosRegistrados[ingrediente] = struct{}{}
+	}
 }
