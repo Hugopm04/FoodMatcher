@@ -224,3 +224,6 @@ __marimo__/
 # Editor
 .vscode/
 *.swp
+
+# Local Data
+/data/
